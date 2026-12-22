@@ -2,10 +2,11 @@
 
 import re
 import sys
+from collections.abc import Callable
 from enum import Enum
 from functools import wraps
 from pathlib import Path
-from typing import List, Tuple, Union
+from typing import Concatenate, List, ParamSpec, Tuple, TypeVar, Union
 
 
 class InputMode(Enum):
@@ -15,7 +16,11 @@ class InputMode(Enum):
     TEXT = "text"
 
 
-def with_calling_file_context(func):
+P = ParamSpec("P")
+R = TypeVar("R")
+
+
+def with_calling_file_context(func: Callable[Concatenate[str, P], R]) -> Callable[P, R]:
     """Decorator that passes the calling file's path to the wrapped function."""
 
     @wraps(func)
@@ -112,9 +117,9 @@ def read_input(
         input_path = (
             calling_file.parent / data_dir / str(year) / f"{filetype}{day}_{part}.txt"
         )
-        if (
-            not input_path.is_file()
-        ):  # allows user to just save first part as eg input01.txt
+
+        # allows user to just save first part as eg input01.txt
+        if not input_path.is_file():
             input_path = (
                 calling_file.parent / data_dir / str(year) / f"{filetype}{day}.txt"
             )
