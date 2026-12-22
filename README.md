@@ -36,33 +36,35 @@ coding-puzzle-tools @ git+https://github.com/shalgrim/coding-puzzle-tools.git
 ### Basic example
 
 ```python
-from coding_puzzle_tools import puzzle_info, read_input
+from pathlib import Path
 
-# Automatically extract year and day from your file path
-# If your file is y2024/day01_1.py, this returns (2024, 1)
-year, day = puzzle_info()
+from coding_puzzle_tools import puzzle_info, read_input_text
 
-# Or get zero-padded day string
-year, day = puzzle_info(pad_day=True)  # Returns (2024, "01")
+# Extract year, day, and part from your file path
+# If your file is y2024/day01_1.py, this returns (2024, 1, 1)
+year, day, part = puzzle_info(Path(__file__))
 
-# Read input file automatically
-text = read_input()  # Reads ../../data/2024/input01.txt
-test_text = read_input(test=True)  # Reads ../../data/2024/test01.txt
+# Or get a zero-padded day string
+year, day, part = puzzle_info(Path(__file__), pad_day=True)  # Returns (2024, "01", 1)
+
+# Read the input file next to your solution
+text = read_input_text(__file__)  # Reads ../../data/2024/input01.txt
+test_text = read_input_text(__file__, test=True)  # Reads ../../data/2024/test01.txt
 ```
 
 ### Complete solution example
 
 ```python
 # File: y2024/day01_1.py
-from coding_puzzle_tools import read_input
+from coding_puzzle_tools import read_input_lines
 
 def main(lines):
     # Your solution here
     return answer
 
 if __name__ == "__main__":
-    text = read_input()  # Automatically finds correct input file
-    print(main(text))
+    lines = read_input_lines(__file__)  # Automatically finds correct input file
+    print(main(lines))
 ```
 
 ## Expected Directory Structure
@@ -97,41 +99,61 @@ your-project/
 
 ## API Reference
 
-### `puzzle_info(pad_day=False)`
+### `puzzle_info(filepath, pad_day=False)`
 
-Extracts year and day from the calling file's path.
+Extracts year, day, and part from a solution file's path.
 
 **Parameters:**
-- `pad_day` (bool): If True, return day as zero-padded string (e.g., "01"). Default False.
+- `filepath` (Path): Path to the solution file, e.g. `Path(__file__)`.
+- `pad_day` (bool): If True, return day as a zero-padded string (e.g., "01"). Default False.
 
 **Returns:**
-- Tuple[int, int] or Tuple[int, str]: (year, day)
+- `tuple`: `(year, day, part)`. `part` is `None` for files like `day01.py`.
 
 **Example:**
 ```python
 # In file y2024/day05_2.py
-year, day = puzzle_info()  # Returns (2024, 5)
-year, day = puzzle_info(pad_day=True)  # Returns (2024, "05")
+year, day, part = puzzle_info(Path(__file__))  # Returns (2024, 5, 2)
+year, day, part = puzzle_info(Path(__file__), pad_day=True)  # Returns (2024, "05", 2)
 ```
 
-### `read_input(test=False, strip=True, data_dir="../../data")`
+### `read_input_lines(filepath, test=False, data_dir="../../data")`
 
-Reads puzzle input file based on the calling file's location.
+Reads a solution's puzzle input file as a list of lines.
 
 **Parameters:**
-- `test` (bool): If True, read test input. If False, read real input. Default False.
-- `strip` (bool): If True, strip whitespace. Default True.
-- `data_dir` (str): Relative path to data directory. Default "../../data".
+- `filepath` (str): Path to the solution file, e.g. `__file__`.
+- `test` (bool): If True, read `testXX.txt`. If False, read `inputXX.txt`. Default False.
+- `data_dir` (str): Path to the data directory, relative to the solution file. Default "../../data".
 
 **Returns:**
-- str: Content of the input file
+- `list[str]`: The file's lines, without line endings.
 
 **Example:**
 ```python
 # In file y2024/day01_1.py
-text = read_input()  # Reads ../../data/2024/input01.txt
-test = read_input(test=True)  # Reads ../../data/2024/test01.txt
-raw = read_input(strip=False)  # Preserves whitespace
+lines = read_input_lines(__file__)  # Reads ../../data/2024/input01.txt
+sample = read_input_lines(__file__, test=True)  # Reads ../../data/2024/test01.txt
+```
+
+### `read_input_text(filepath, test=False, strip=True, data_dir="../../data")`
+
+Reads a solution's puzzle input file as one string.
+
+**Parameters:**
+- `filepath` (str): Path to the solution file, e.g. `__file__`.
+- `test` (bool): If True, read `testXX.txt`. If False, read `inputXX.txt`. Default False.
+- `strip` (bool): If True, strip leading and trailing whitespace. Default True.
+- `data_dir` (str): Path to the data directory, relative to the solution file. Default "../../data".
+
+**Returns:**
+- `str`: The file's contents.
+
+**Example:**
+```python
+# In file y2024/day01_1.py
+text = read_input_text(__file__)  # Reads ../../data/2024/input01.txt
+raw = read_input_text(__file__, strip=False)  # Preserves whitespace
 ```
 
 ## License
