@@ -6,7 +6,16 @@ from collections.abc import Callable
 from enum import Enum
 from functools import wraps
 from pathlib import Path
-from typing import Concatenate, List, ParamSpec, Tuple, TypeVar, Union
+from typing import (
+    Concatenate,
+    List,
+    Literal,
+    ParamSpec,
+    Tuple,
+    TypeVar,
+    Union,
+    overload,
+)
 
 
 class InputMode(Enum):
@@ -76,6 +85,28 @@ def puzzle_info(
     part = int(filename.split("_")[1]) if "_" in filename else None
 
     return year, day, part
+
+
+@overload
+def read_input(
+    filepath: str,
+    *,
+    test: bool = False,
+    strip: bool = True,
+    data_dir: str = "../../data",
+    mode: Literal[InputMode.LINES] = InputMode.LINES,
+) -> list[str]: ...
+
+
+@overload
+def read_input(
+    filepath: str,
+    *,
+    test: bool = False,
+    strip: bool = True,
+    data_dir: str = "../../data",
+    mode: Literal[InputMode.TEXT],
+) -> str: ...
 
 
 @with_calling_file_context
