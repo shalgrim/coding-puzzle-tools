@@ -13,6 +13,24 @@ class Point(NamedTuple):
     x: int
     y: int
 
+    def __add__(self, other: Vector) -> Point:  # type: ignore[override]
+        return Point(self.x + other.dx, self.y + other.dy)
+
+
+class Vector(NamedTuple):
+    dx: int
+    dy: int
+
+    @staticmethod
+    def from_points(point1: Point, point2: Point) -> Vector:
+        return Vector(point2.x - point1.x, point2.y - point1.y)
+
+    def rotate_cw(self) -> Vector:
+        return Vector(-self.dy, self.dx)
+
+    def rotate_ccw(self) -> Vector:
+        return Vector(self.dy, -self.dx)
+
 
 __version__ = "0.1.0"
 __all__ = [
