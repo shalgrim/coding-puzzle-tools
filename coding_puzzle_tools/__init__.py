@@ -1,7 +1,8 @@
 """Utilities for coding puzzle competitions."""
 
-from .io import puzzle_info, read_input_lines, read_input_text
 from typing import NamedTuple
+
+from .io import puzzle_info, read_input_lines, read_input_text
 
 
 def manhattan_distance(point1: tuple, point2: tuple) -> int:
@@ -15,9 +16,9 @@ class Point(NamedTuple):
 
 __version__ = "0.1.0"
 __all__ = [
+    "Point",
     "manhattan_distance",
     "puzzle_info",
     "read_input_lines",
-    "Point",
     "read_input_text",
 ]
