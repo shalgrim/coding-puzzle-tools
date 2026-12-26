@@ -13,6 +13,7 @@ class Point(NamedTuple):
     x: int
     y: int
 
+    # TODO: If I want to get rid of that ignore, turn this into a frozen dataclass
     def __add__(self, other: Vector) -> Point:  # type: ignore[override]
         return Point(self.x + other.dx, self.y + other.dy)
 
