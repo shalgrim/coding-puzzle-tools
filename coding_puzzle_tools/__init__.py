@@ -32,6 +32,9 @@ class Vector(NamedTuple):
     def rotate_ccw(self) -> Vector:
         return Vector(self.dy, -self.dx)
 
+    def reverse(self) -> Vector:
+        return Vector(-self.dx, -self.dy)
+
 
 __version__ = "0.1.0"
 __all__ = [
